@@ -1,2 +1,31 @@
+# Livres du cours (trop lourds / droits d'auteur)
 ISLR_First_Printing.pdf
 U-Net_Book.pdf
+
+# Donnees climatiques : jamais dans le depot (consigne du projet)
+data/
+*.nc
+*.nc.part
+*.part
+
+# Identifiants : jamais dans le depot
+.env
+*.env
+.netrc
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Modeles entraines (lourds)
+*.pt
+*.pth
+*.h5
+*.keras
+
+# Systeme / editeur
+.DS_Store
+.vscode/
