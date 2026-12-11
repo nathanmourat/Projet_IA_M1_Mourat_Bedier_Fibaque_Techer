@@ -3,3 +3,8 @@ requests
 xarray
 netCDF4
 numpy
+torch 
+matplotlib 
+scipy 
+jupyter 
+ipykernel
