@@ -12,6 +12,7 @@ data/
 .env
 *.env
 .netrc
+Feuille_de_route*.pdf
 
 # Environnement Python
 .venv/
