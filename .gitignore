@@ -2,7 +2,7 @@
 ISLR_First_Printing.pdf
 U-Net_Book.pdf
 
-# Donnees climatiques : jamais dans le depot (consigne du projet)
+# Donnees climatiques : jamais dans le depot
 data/
 *.nc
 *.nc.part
