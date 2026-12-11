@@ -1,0 +1,5 @@
+cadre;periode;RMSE (K);biais moyen (K);W1 moyen (K);|biais| DJF (K);|biais| JJA (K)
+parfait;passe (1999);0.319;-0.010;0.083;0.070;0.067
+parfait;futur (2019);0.317;-0.028;0.088;0.085;0.063
+gcm;passe (1999);0.748;0.148;0.238;0.282;0.185
+gcm;futur (2019);0.768;0.202;0.275;0.386;0.175
