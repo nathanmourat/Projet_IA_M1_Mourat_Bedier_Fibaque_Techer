@@ -1,10 +1,10 @@
+# Python 3.14 (TensorFlow n'existe pas encore pour Python 3.15)
 siphon
 requests
 xarray
 netCDF4
+dask
 numpy
-torch 
-matplotlib 
-scipy 
-jupyter 
-ipykernel
+scipy
+matplotlib
+tensorflow

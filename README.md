@@ -1,35 +1,45 @@
 # Émulateur U-Net de descente d'échelle de la température (SWIO)
 
-Projet final du cours d'IA (M1 Énergie) : Mourat, Bedier, Fibaque, Techer.
+Projet final du cours d'IA (M1 Énergie), groupe 1 : Mourat, Bedier, Fibaque, Techer.
 
-Le but est d'apprendre à passer de la température `tas` du modèle global CNRM-ESM2-1 (environ 150 km) à celle du modèle régional CNRM-ALADIN (12 km), sur le sud-ouest de l'océan Indien. Les variables `hursmin`, `tasmin` et `rsds` sont aussi téléchargées : humidité relative minimale, température minimale et rayonnement solaire.
+L'objectif est d'apprendre à produire la température à 2 m (`tas`) à 12 km, celle du modèle régional CNRM-ALADIN, sur le sud-ouest de l'océan Indien. Le réseau part de 3 variables à basse résolution (environ 150 km) :
 
-## Installation
+- `hursmin` : humidité relative minimale ;
+- `tasmin` : température minimale ;
+- `rsds` : rayonnement solaire descendant.
+
+Ces 3 variables viennent soit d'ALADIN dégradé (cadre parfait), soit du modèle global CNRM-ESM2-1 (cadre forcé par le GCM).
+
+## Installation (Python 3.14)
+
+TensorFlow n'existe pas encore pour Python 3.15.
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ## Téléchargement des données
 
-Il faut des identifiants pour le serveur THREDDS de l'université. Ils ne doivent **jamais** être écrits dans le code ni poussés sur GitHub. Le script les demande au lancement, ou les lit dans des variables d'environnement :
+Le script demande les identifiants du serveur THREDDS au lancement. Ils ne doivent **jamais** être écrits dans le code ni poussés sur GitHub.
 
 ```bash
-export THREDDS_USER="..."
-export THREDDS_PASS="..."
-python thredds_data_download.py
+python thredds_download.py --var tas hursmin tasmin rsds
 ```
 
-Par défaut, le script télécharge `tas`, `hursmin`, `tasmin` et `rsds` pour les périodes 1995-2004 (historical) et 2015-2024 (ssp370), découpées sur la zone SWIO. Il range un fichier par an dans `data/<variable>/<experience>/`, pour environ 6 Go au total. Le dossier `data/` est ignoré par git.
+Les fichiers sont rangés dans `data/SWIO12/` (RCM, 12 km) et `data/ESM21/` (GCM, environ 150 km), soit environ 7 Go. Le dossier `data/` est ignoré par git.
 
 ## Découpage des données
 
-| Jeu        | Passé     | Futur (SSP3-7.0) |
-|------------|-----------|------------------|
-| Entraînement | 1995-2000 | 2015-2020      |
-| Validation | 2001-2002 | 2021-2022        |
-| Test       | 2003-2004 | 2023-2024        |
+| Jeu          | Passé     | Futur (SSP3-7.0) |
+|--------------|-----------|------------------|
+| Entraînement | 1995-1997 | 2015-2017        |
+| Validation   | 1998      | 2018             |
+| Test         | 1999      | 2019             |
 
-Remarque : sur le serveur, les fichiers régionaux SSP3-7.0 viennent du modèle ALADIN64, et ceux de la période historique d'ALADIN63.
+## Lancement
+
+```bash
+python projet.py
+```

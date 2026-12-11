@@ -1,4 +1,4 @@
-# Livres du cours (trop lourds / droits d'auteur)
+# Livres du cours (droits d auteur)
 ISLR_First_Printing.pdf
 U-Net_Book.pdf
 
@@ -12,7 +12,6 @@ data/
 .env
 *.env
 .netrc
-Feuille_de_route*.pdf
 
 # Environnement Python
 .venv/
